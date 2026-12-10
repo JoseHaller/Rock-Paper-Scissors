@@ -1,4 +1,4 @@
-function capitalize(text){
+function capitalize(text) {
     let cap = text.at(0)
     cap = cap.toUpperCase()
     let rest = text.slice(1)
@@ -10,51 +10,53 @@ function getComputerChoice() {
     const options = ["Rock", "Paper", "Scissors"];
     let choice = options[Math.floor(Math.random() * options.length)];
     return choice;
-    
-}
- 
-function getHumanChoice() {
-    let pick = prompt("Choose between rock, paper, or scissors: ");
-    while (!pick){
-        console.log("Choose a option...");
-        pick = prompt("Choose between rock, paper, or scissors: ");
-    }
-    pick = capitalize(pick);
-    return pick;
+
 }
 
+let humanScore = 0;
+let computerScore = 0;
+const resultDiv = document.querySelector("#results");
+const buttons = document.querySelectorAll("button");
 
-function playGame(){
-    let humanScore = 0;
-    let computerScore = 0;
+function playRound(humanChoice, computerChoice) {
+    const roundResult = document.createElement("p");
+    const scoreDisplay = document.createElement("p");
 
-    function playRound(humanChoice, computerChoice){
-    if(humanChoice === computerChoice){
-        console.log("Its a draw");
-    }else if(humanChoice === "Rock" && computerChoice === "Scissors" || humanChoice === "Scissors"
-        && computerChoice === "Paper" || humanChoice === "Paper" && computerChoice === "Rock"){
-            console.log(`You win! ${humanChoice} beats ${computerChoice}`);
-            humanScore += 1;
-        }else{
-            console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-            computerScore += 1;
+    if (humanChoice === computerChoice) {
+        roundResult.textContent = "It´s a Draw!";
+    } else if (humanChoice === "Rock" && computerChoice === "Scissors" || humanChoice === "Scissors"
+        && computerChoice === "Paper" || humanChoice === "Paper" && computerChoice === "Rock") {
+        roundResult.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
+        humanScore += 1;
+    } else {
+        roundResult.textContent = `You lose! ${computerChoice} beats ${humanChoice}`;
+        computerScore += 1;
     }
-    
+    scoreDisplay.textContent = `Human: ${humanScore} - Computer: ${computerScore}`;
+    resultDiv.textContent = "";
+    resultDiv.appendChild(roundResult);
+    resultDiv.appendChild(scoreDisplay);
+    if (humanScore === 5 || computerScore === 5) {
+        const winnerMensage = document.createElement("h2")
+        if (humanScore === 5) {
+            winnerMensage.textContent = `Human win! Score: ${humanScore}`
+        } else {
+            winnerMensage.textContent = `Computer win! Score: ${computerScore}`
+        }
+        resultDiv.appendChild(winnerMensage);
+        buttons.forEach((btn) => {
+        btn.disabled = true;
+    });
+
+    }
+
 }
-    for(let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
-        playRound(humanSelection, computerSelection);
-    }
-    if(humanScore > computerScore) {
-        console.log(`You win! Your score: ${humanScore} beat computer score: ${computerScore}`)
 
-    }else if(humanScore < computerScore) {
-        console.log(`You lose! Your score: ${humanScore} dont beat computer score: ${computerScore}`)
 
-    }else {
-        console.log(`Its a draw! Your score: ${humanScore} its equal than computer score: ${computerScore}`)
-    }
-}
+buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+        playRound(button.id, getComputerChoice());
+    });
+});
 
-playGame()
+
